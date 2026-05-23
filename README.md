@@ -1,6 +1,6 @@
 # Artifact Detection in Generated Portraits
 
-This project was developed as the first laboratory work for the **GenAI Course** hosted by **IT-Jim**. The objective is to detect generative anomalies in AI-generated images of people. 
+This project was developed as an assignment for the **GenAI Course** hosted by **IT-Jim**. The objective is to detect generative anomalies in AI-generated images of people. 
 
 ## 🎯 Problem Statement
 Generative models often produce specific structural or textural artifacts. In this dataset, anomalies typically overlap facial areas and include:
@@ -38,16 +38,30 @@ The model achieved high stability in distinguishing between clearly clean and ob
 | Clean (1)     |      9     |    171    |
 
 
-### Qualitative Analysis (Test Set)
+### Qualitative Analysis
 
 #### Successful Detections 
 The model correctly and confidently classified samples where the defect or "cleanliness" was distinct.
-- **Clear Cases:** Images **#1, #2, #45, #50, #74, #89**.
-- **Observation:** These images had either perfect anatomical features or very obvious generative noise, which the model captured effectively.
+
+| **True Positive** | **True Negative** |
+| :---: | :---: |
+| <img src="assets/example_1_1.png" width="300"> | <img src="assets/example_45_0.png" width="300"> |
+| <img src="assets/example_2_1.png" width="300"> | <img src="assets/example_50_0.png" width="300"> |
+| <img src="assets/example_89_1.png" width="300"> | <img src="assets/example_74_0.png" width="300"> |
+
+**Observation:** These images had either perfect anatomical features or very obvious generative noise, which the model captured effectively.
 
 #### Error Analysis 
 A deep dive into the failures revealed specific limitations of the current architecture:
-- **False Positive (Image #14):** - *Context:* Hair overlapping the face.
-  - *Analysis:* The model flagged this as a "defect" because it perceived the hair texture over facial skin as an external artifact/overlay.
-- **False Negative (Image #87):** - *Context:* Gaze misalignment (eyes not looking at the camera).
-  - *Analysis:* Detecting "gaze" is a high-level semantic feature. Without specific eye-tracking or gaze-estimation layers, the model struggled to identify this as a "defect" based purely on texture and shape.
+
+|               **False Negative**                |               **False Positive**                |
+|:-----------------------------------------------:|:-----------------------------------------------:|
+| <img src="assets/example_14_1.png" width="300"> | <img src="assets/example_87_0.png" width="300"> |
+
+**1. False Negative**
+* **Context:** Hair overlapping the face.
+* **Analysis:** The model flagged this as a "defect" because it perceived the hair texture over facial skin as an external artifact/overlay.
+
+**2. False Positive**
+* **Context:** Gaze misalignment (eyes not looking at the camera).
+* **Analysis:** Detecting "gaze" is a high-level semantic feature. Without specific eye-tracking or gaze-estimation layers, the model struggled to identify this as a "defect" based purely on texture and shape.
